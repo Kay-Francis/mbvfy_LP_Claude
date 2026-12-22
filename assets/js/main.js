@@ -20,6 +20,22 @@ function conversao(rotulo) {
   window.gtag("event", "conversion", { send_to: GOOGLE_ADS.id + "/" + rotulo, transport_type: "beacon" });
 }
 
+// Marca deixada pelo formulário quando o envio é confirmado e apagada na leitura: recarregar
+// a página de obrigado, abri-la direto ou cair nela como robô de spam não conta conversão.
+const PEDIDO_ENVIADO = "pedido-enviado";
+
+function marcarPedidoEnviado() {
+  try { sessionStorage.setItem(PEDIDO_ENVIADO, "1"); } catch (e) { /* navegador sem armazenamento */ }
+}
+
+function consumirPedidoEnviado() {
+  try {
+    const enviado = sessionStorage.getItem(PEDIDO_ENVIADO) === "1";
+    sessionStorage.removeItem(PEDIDO_ENVIADO);
+    return enviado;
+  } catch (e) { return false; }
+}
+
 if (GOOGLE_ADS.id) {
   const s = document.createElement("script");
   s.async = true;
@@ -29,8 +45,8 @@ if (GOOGLE_ADS.id) {
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag("js", new Date());
   window.gtag("config", GOOGLE_ADS.id);
-  // Página de obrigado: só se chega nela depois de enviar o formulário
-  if (document.body.dataset.conversao === "formulario") conversao(GOOGLE_ADS.rotuloFormulario);
+  // Página de obrigado: conta uma vez por envio confirmado
+  if (document.body.dataset.conversao === "formulario" && consumirPedidoEnviado()) conversao(GOOGLE_ADS.rotuloFormulario);
 }
 
 // Todos os links com data-wa abrem o WhatsApp com a mensagem já escrita
@@ -107,7 +123,8 @@ if (form) {
 
       // Ponto para medir conversão do Google Ads (ativo quando a tag do Google estiver na página)
       if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form: "orcamento" });
-      // Vai para a página de obrigado (usada também como conversão no Google Ads)
+      // Vai para a página de obrigado, que conta a conversão no Google Ads
+      marcarPedidoEnviado();
       window.location.href = "obrigado.html";
     } catch (err) {
       mostrarErro("Não foi possível enviar agora. Tente de novo ou fale com a gente pelo WhatsApp: (21) 99652-9608.");
