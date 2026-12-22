@@ -39,7 +39,8 @@ Nova direção do dono (20/11/2026): a página passa a falar de **identidade do 
 
 ## Capabilities and Constraints
 
-- Produtos: balcões estilo industrial, balcões-vitrine, gôndolas, estantes e estantes industriais, estantes monta-carga, vitrines e expositores, checkouts, roupeiros e projetos sob medida.
+- Produtos: balcões estilo industrial, balcões-vitrine, gôndolas (de centro e de parede), estantes e estantes industriais, estantes monta-carga, vitrines e expositores, checkouts, roupeiros e projetos sob medida.
+- **Não fabrica** (dono, 22/12/2026): painel canaletado, balcão de madeira/MDF e balcão de vidro. Os balcões são de aço, mas podem ter **componentes em vidro e madeira**, dependendo da configuração.
 - **Sem catálogo de produtos** por decisão do dono (ainda não formatado): nada de fichas, filtros ou páginas de produto sem pedido.
 - Stack: Vite + Tailwind CSS (ver Stack); prioridade para carregamento rápido, celular primeiro e SEO básico.
 - Hospedagem: Cloudflare Workers (site estático, pasta `dist/`). Em aberto: o domínio de publicação.
